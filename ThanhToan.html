@@ -1,0 +1,120 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Thanh Toán - Amona</title>
+    <link rel="stylesheet" href="thanhtoan.css" />
+  </head>
+
+  <body>
+    <div class="checkout-container">
+      <div class="left-side">
+        <h1 class="logo">Amona Coffee®</h1>
+
+        <div class="customer-info">
+          <h2>Thông tin nhận hàng</h2>
+
+          <input type="email" placeholder="Email" />
+
+          <input type="text" placeholder="Họ và tên" />
+
+          <input type="text" placeholder="Số điện thoại" />
+
+          <input type="text" placeholder="Địa chỉ" />
+
+          <input type="text" placeholder="Tỉnh / Thành phố" />
+
+          <input type="text" placeholder="Quận / Huyện" />
+
+          <textarea placeholder="Ghi chú cho đơn hàng"></textarea>
+
+          <h2>Thanh toán</h2>
+
+          <div class="pay-box">💵 Thanh toán khi nhận hàng (COD)</div>
+        </div>
+      </div>
+
+      <div class="right-side">
+        <div class="order-box">
+          <h2>Đơn hàng của bạn</h2>
+
+          <!-- sản phẩm -->
+          <div id="cart-items"></div>
+
+          <!-- mã giảm -->
+          <div class="discount">
+            <input type="text" placeholder="Mã ưu đãi" />
+            <button>Áp dụng</button>
+          </div>
+
+          <!-- tiền -->
+          <div class="money">
+            <p>
+              <span>Tạm tính</span>
+              <span id="subtotal"></span>
+            </p>
+
+            <p>
+              <span>Phí giao hàng</span>
+              <span>0 đ</span>
+            </p>
+          </div>
+
+          <div class="final">
+            <p>Tổng cộng</p>
+
+            <span id="total-price"></span>
+          </div>
+
+          <button class="order-btn">ĐẶT HÀNG NGAY</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      let cartItems = document.getElementById("cart-items");
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        let div = document.createElement("div");
+
+        div.className = "product";
+
+        div.innerHTML = `
+<span>${item.name}</span>
+<span>${item.price.toLocaleString()} đ</span>
+`;
+
+        cartItems.appendChild(div);
+
+        total += item.price;
+      });
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+<div class="product">
+<span>Chưa có sản phẩm</span>
+<span>0 đ</span>
+</div>
+`;
+      }
+
+      document.getElementById("subtotal").innerText =
+        total.toLocaleString() + " đ";
+
+      document.getElementById("total-price").innerText =
+        total.toLocaleString() + " đ";
+
+      document.querySelector(".order-btn").onclick = function () {
+        alert("🎉 Đặt hàng thành công!");
+
+        localStorage.removeItem("cart");
+
+        window.location.reload();
+      };
+    </script>
+  </body>
+</html>

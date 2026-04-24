@@ -1,0 +1,165 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f8e4d6, #f7efe8);
+  color: #2d4630;
+}
+
+.checkout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.left-side {
+  width: 65%;
+  padding: 45px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.logo {
+  font-size: 48px;
+  color: #2f8a55;
+  margin-bottom: 30px;
+  font-weight: bold;
+}
+
+.customer-info h2 {
+  font-size: 30px;
+  margin: 20px 0;
+}
+
+.customer-info input,
+.customer-info textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  border: 2px solid #f0c4c8;
+  border-radius: 12px;
+  font-size: 17px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.customer-info input:focus,
+.customer-info textarea:focus {
+  border-color: #58a76c;
+}
+
+.customer-info textarea {
+  height: 100px;
+  resize: none;
+}
+
+.pay-box {
+  padding: 18px;
+  background: #edf8f0;
+  border: 2px solid #c9e7d0;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #2e6d43;
+}
+
+.right-side {
+  width: 35%;
+  padding: 35px;
+  background: linear-gradient(180deg, #e88f9f, #d98595);
+}
+
+.order-box {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 28px;
+  border-radius: 22px;
+  color: white;
+}
+
+.order-box h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.product {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 18px;
+}
+
+.discount {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.discount input {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.discount button {
+  width: 120px;
+  border: none;
+  border-radius: 10px;
+  background: #2f8a55;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.discount button:hover {
+  background: #246b42;
+}
+
+.money p {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0;
+  font-size: 18px;
+}
+
+.final {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.final span {
+  color: #d6ffd9;
+}
+
+.order-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 18px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2f8a55, #49b56d);
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.order-btn:hover {
+  background: linear-gradient(135deg, #287648, #3fa660);
+}
+
+@media (max-width: 1000px) {
+  .checkout-container {
+    flex-direction: column;
+  }
+
+  .left-side,
+  .right-side {
+    width: 100%;
+  }
+}
